@@ -137,9 +137,36 @@ app.get('/api/sources', (req, res) => {
   });
 });
 
+// Health check and keepalive endpoint
+app.get('/api/health', (req, res) => {
+  const data = getCache();
+  res.json({
+    status: 'online',
+    uptimeSeconds: Math.floor(process.uptime()),
+    lastSync: data.lastUpdatedFormatted || 'Pending initial sync',
+    totalArticles: data.totalCount || 0
+  });
+});
+
+// Auto-sync & Keep-Alive Engine (Runs every 10 minutes)
+const AUTO_SYNC_INTERVAL_MS = 10 * 60 * 1000; // 10 minutes
+
+setInterval(async () => {
+  const timeStr = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata' });
+  console.log(`\n[Auto-Sync @ ${timeStr}] ⏰ 10-Minute interval triggered: Scraping fresh Level 1 & Level 2 feeds...`);
+  try {
+    const freshData = await extractAllFeeds(true);
+    console.log(`[Auto-Sync @ ${timeStr}] ✅ Successfully updated feeds! (${freshData.totalCount} active topics)`);
+  } catch (err) {
+    console.error(`[Auto-Sync @ ${timeStr}] ⚠️ Auto-sync error:`, err.message);
+  }
+}, AUTO_SYNC_INTERVAL_MS);
+
 app.listen(PORT, () => {
   console.log(`\n======================================================`);
   console.log(`🚀 IdeaXShivam News & Innovation Intelligence Engine`);
   console.log(`📡 Server running at: http://localhost:${PORT}`);
+  console.log(`⏰ Auto-Sync Active: Fresh feeds will be scraped every 10 minutes.`);
   console.log(`======================================================\n`);
 });
+

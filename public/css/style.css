@@ -144,7 +144,14 @@ body {
   color: var(--text-muted);
 }
 
-/* Live Status Pill */
+/* Live Status & Auto-Sync Pills */
+.header-status-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .live-status-pill {
   display: flex;
   align-items: center;
@@ -156,6 +163,28 @@ body {
   font-size: 12px;
   font-weight: 600;
   color: #34d399;
+}
+
+.auto-sync-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+}
+
+.auto-sync-pill strong {
+  color: #fff;
+}
+
+.sync-clock-icon {
+  font-size: 14px;
 }
 
 .pulsing-dot {

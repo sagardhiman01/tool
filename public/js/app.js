@@ -132,7 +132,13 @@ const level1SourceList = document.getElementById('level1SourceList');
 const level2SourceList = document.getElementById('level2SourceList');
 
 // Toast
-const toastContainer = document.getElementById('toastContainer');
+const countdownTimer = document.getElementById('countdownTimer');
+const autoSyncPill = document.getElementById('autoSyncPill');
+
+// Auto-Sync Configuration (10 Minutes)
+const AUTO_SYNC_INTERVAL_SEC = 10 * 60; // 600 seconds = 10 minutes
+let countdownSeconds = AUTO_SYNC_INTERVAL_SEC;
+let countdownIntervalId = null;
 
 // ==========================================
 // 4. Initial Fetch & Rendering
@@ -141,12 +147,58 @@ async function initApp() {
   updateBookmarkBadge();
   await loadNewsData();
   loadSourcesData();
+  startAutoSyncTimer();
+  startKeepAlivePing();
+}
+
+function startAutoSyncTimer() {
+  if (countdownIntervalId) clearInterval(countdownIntervalId);
+
+  countdownIntervalId = setInterval(async () => {
+    countdownSeconds--;
+
+    if (countdownSeconds <= 0) {
+      countdownSeconds = AUTO_SYNC_INTERVAL_SEC;
+      updateCountdownDisplay();
+      console.log('[Auto-Sync] 10-Minute interval reached. Hitting API to fetch latest updates...');
+      showToast('⚡ 10-Minute Auto-Sync: Fetching fresh breaking news...');
+      await loadNewsData(true);
+    } else {
+      updateCountdownDisplay();
+    }
+  }, 1000);
+}
+
+function resetAutoSyncTimer() {
+  countdownSeconds = AUTO_SYNC_INTERVAL_SEC;
+  updateCountdownDisplay();
+}
+
+function updateCountdownDisplay() {
+  if (!countdownTimer) return;
+  const mins = Math.floor(countdownSeconds / 60);
+  const secs = countdownSeconds % 60;
+  countdownTimer.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
+// Background Keep-Alive (Hits API every 2 minutes to keep activity alive)
+function startKeepAlivePing() {
+  setInterval(async () => {
+    try {
+      const res = await fetch('/api/health');
+      const data = await res.json();
+      console.log(`[Keep-Alive Ping] Server alive. Uptime: ${data.uptimeSeconds}s, Total stories: ${data.totalArticles}`);
+    } catch (e) {
+      console.warn('[Keep-Alive Ping] Ping failed:', e);
+    }
+  }, 2 * 60 * 1000); // 2 minutes
 }
 
 async function loadNewsData(forceRefresh = false) {
   try {
     if (forceRefresh) {
       sfx.playRefresh();
+      resetAutoSyncTimer();
       refreshBtn.querySelector('.spin-icon').classList.add('spinning');
       syncStatus.textContent = 'Fetching Live Feeds...';
       showToast('🔄 Extracting latest feeds from PIB, ISRO, Railways, Startuppedia...');

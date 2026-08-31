@@ -34,6 +34,11 @@ For every extracted topic, 1-click generates:
 ### 4. 🔥 Editor's Daily Top 5 Viral Radar
 - Intelligent impact scoring (0–100%) that weights budget scale, uniqueness (First in India / First in World), and viral hook potential to shortlist the **Top 5 Must-Cover Topics of the day**.
 
+### 5. ⏰ 10-Minute Auto-Sync & Keep-Alive Engine
+- **Automatic Background Feed Extraction**: Har 10 minute me server background me PIB, ISRO, Railways aur Startuppedia se fresh updates scrape karta hai.
+- **Frontend Live Countdown**: Web interface me second-by-second countdown chalta hai jo har 10 minute me automatically API hit karke breaking topics refresh karta hai.
+- **Continuous Activity Ping**: Har 2 minute me `/api/health` keep-alive ping chalta hai jisse server aur web session active rehte hain.
+
 ---
 
 ## 🚀 How to Run

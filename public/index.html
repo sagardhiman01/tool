@@ -29,9 +29,15 @@
         </div>
       </div>
 
-      <div class="live-status-pill">
-        <span class="pulsing-dot"></span>
-        <span class="status-text" id="syncStatus">Live Feeds Synced</span>
+      <div class="header-status-group">
+        <div class="live-status-pill">
+          <span class="pulsing-dot"></span>
+          <span class="status-text" id="syncStatus">Live Feeds Synced</span>
+        </div>
+        <div class="auto-sync-pill" id="autoSyncPill" title="Automatic 10-minute background extraction & API keepalive active">
+          <span class="sync-clock-icon">⏱️</span>
+          <span>Next Auto-Hit: <strong id="countdownTimer">10:00</strong></span>
+        </div>
       </div>
 
       <div class="header-actions">
