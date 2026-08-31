@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IdeaXShivam — Daily Innovation & Mega-Project Intelligence Studio</title>
+  <meta name="description" content="Automated daily news extraction and script generation engine for IdeaXShivam - Covering Indian Mega Projects, Inventions, High Speed Railways, ISRO, Expressways, and Deep Tech.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Ambient Glow Backgrounds -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- Header Navigation -->
+  <header class="studio-header">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <div class="brand-icon">
+          <span>⚡</span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">IdeaXShivam <span class="badge-studio">STUDIO</span></div>
+          <div class="brand-tagline">Innovation & Mega-Project Intelligence Engine</div>
+        </div>
+      </div>
+
+      <div class="live-status-pill">
+        <span class="pulsing-dot"></span>
+        <span class="status-text" id="syncStatus">Live Feeds Synced</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="topPicksBtn" class="btn btn-hero-gold" title="View Today's Top 5 Curated Picks">
+          <span class="icon">⭐</span> Today's Top 5
+        </button>
+        <button id="refreshBtn" class="btn btn-primary" title="Fetch live feeds from all Level 1 & Level 2 sources">
+          <span class="icon spin-icon">🔄</span> Refresh Feeds
+        </button>
+        <button id="bookmarksBtn" class="btn btn-glass">
+          <span class="icon">🔖</span> Saved (<span id="bookmarkCount">0</span>)
+        </button>
+        <button id="sourcesModalBtn" class="btn btn-glass">
+          <span class="icon">🌐</span> Sources Hub
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Metric Statistics Bar -->
+  <section class="stats-ribbon">
+    <div class="stats-container">
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-content">
+          <div class="stat-value" id="statTotal">--</div>
+          <div class="stat-label">Total Stories Monitored</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🥇</div>
+        <div class="stat-content">
+          <div class="stat-value text-accent-gold" id="statLevel1">--</div>
+          <div class="stat-label">Level 1 (Official Govt)</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🥈</div>
+        <div class="stat-content">
+          <div class="stat-value text-accent-cyan" id="statLevel2">--</div>
+          <div class="stat-label">Level 2 (Discovery/Startups)</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-content">
+          <div class="stat-value text-accent-orange" id="statViral">Top 5</div>
+          <div class="stat-label">Daily Viral Editor's Picks</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🕒</div>
+        <div class="stat-content">
+          <div class="stat-value text-small" id="statTime">Just Now</div>
+          <div class="stat-label">Last Live Sync (IST)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-layout">
+    <!-- Top Hero Section: Today's Daily 3-5 Master Picks for IdeaXShivam -->
+    <section class="top-picks-section" id="topPicksSection">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-badge">🔥 DAILY MUST-COVER TOPICS</span>
+          <h2 class="section-title">Editor's Daily Top 5 Viral Radar</h2>
+          <p class="section-desc">IdeaXShivam ke liye specially selected highest-impact mega projects & breakthroughs — ready with instant reel scripts & visual cues.</p>
+        </div>
+      </div>
+
+      <div class="top-picks-carousel" id="topPicksGrid">
+        <!-- Top Picks rendered via JS -->
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </section>
+
+    <!-- Filter & Search Control Panel -->
+    <section class="control-panel">
+      <div class="filter-row">
+        <!-- Category Filter Pills -->
+        <div class="category-pills" id="categoryPills">
+          <button class="pill active" data-category="All">All Categories</button>
+          <button class="pill" data-category="Railways & Transit">🚅 Railways & High Speed</button>
+          <button class="pill" data-category="Space & Defense">🚀 Space & ISRO</button>
+          <button class="pill" data-category="Expressways & Infra">🛣️ Expressways & Infra</button>
+          <button class="pill" data-category="AI & Semiconductors">🤖 AI & Semiconductors</button>
+          <button class="pill" data-category="Clean Energy & Inventions">⚡ Clean Energy & Nuclear</button>
+          <button class="pill" data-category="Inventions & Science">🔬 Inventions & Science</button>
+          <button class="pill" data-category="Startups & Innovations">💡 Startuppedia & Startups</button>
+          <button class="pill" data-category="Aviation & Aerospace">✈️ Aviation & Airports</button>
+        </div>
+      </div>
+
+      <div class="search-and-level-row">
+        <!-- Search Input -->
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search topic (e.g. 'Hydrogen', 'Zojila', 'Semiconductor', 'PIB', 'ISRO')...">
+          <button id="clearSearchBtn" class="clear-search-btn" style="display:none;">✕</button>
+        </div>
+
+        <!-- Source Level Toggles -->
+        <div class="level-toggles">
+          <button class="level-btn active" data-level="all">All Sources</button>
+          <button class="level-btn btn-l1" data-level="1">🥇 Level 1 (Official)</button>
+          <button class="level-btn btn-l2" data-level="2">🥈 Level 2 (Discovery)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Articles Grid Section -->
+    <section class="articles-section">
+      <div class="articles-header">
+        <h3 class="articles-count-title">
+          Showing <span id="displayedCount" class="highlight-count">0</span> Innovation Topics
+        </h3>
+        <div class="sort-indicator">Sorted by: <strong>Viral Impact Score (High to Low)</strong></div>
+      </div>
+
+      <div class="articles-grid" id="articlesGrid">
+        <!-- Articles rendered dynamically -->
+      </div>
+
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="empty-icon">🛰️</div>
+        <h3>No topics found matching your query</h3>
+        <p>Try searching for a different keyword or switch to "All Categories".</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- SCRIPT GENERATOR & CREATOR STUDIO DRAWER -->
+  <div class="script-drawer-overlay" id="scriptDrawerOverlay"></div>
+  <aside class="script-drawer" id="scriptDrawer">
+    <div class="drawer-header">
+      <div class="drawer-header-left">
+        <span class="badge-studio-mini">🎬 CREATOR STUDIO</span>
+        <h3 class="drawer-title" id="drawerArticleTitle">Topic Title</h3>
+      </div>
+      <button class="drawer-close-btn" id="drawerCloseBtn">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Story Meta & Source Badge -->
+      <div class="drawer-meta-bar" id="drawerMetaBar">
+        <!-- Meta rendered via JS -->
+      </div>
+
+      <!-- Tab Switcher inside Studio -->
+      <div class="studio-tabs">
+        <button class="studio-tab active" data-tab="tab-reel">📱 30-60s Reel Script</button>
+        <button class="studio-tab" data-tab="tab-hooks">🔥 3 Viral Hooks</button>
+        <button class="studio-tab" data-tab="tab-broll">🎥 B-Roll & Visual Director</button>
+        <button class="studio-tab" data-tab="tab-youtube">📺 YouTube Long Video</button>
+      </div>
+
+      <!-- Tab 1: Reel Script -->
+      <div class="tab-content active" id="tab-reel">
+        <div class="script-card">
+          <div class="script-card-header">
+            <span>High-Energy Hindi/Hinglish Script</span>
+            <div class="script-actions">
+              <button class="btn btn-sm btn-gold" id="copyReelBtn">📋 Copy Script</button>
+              <button class="btn btn-sm btn-glass" id="copyWhatsappBtn">💬 WhatsApp Format</button>
+            </div>
+          </div>
+          <div class="script-text-box" id="reelScriptText">
+            <!-- Formatted script -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Viral Hooks -->
+      <div class="tab-content" id="tab-hooks">
+        <div class="hooks-container" id="hooksContainer">
+          <!-- 3 hooks rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Tab 3: B-Roll & Visuals -->
+      <div class="tab-content" id="tab-broll">
+        <div class="broll-timeline" id="brollTimeline">
+          <!-- B-roll cues -->
+        </div>
+      </div>
+
+      <!-- Tab 4: YouTube Full Video Outline -->
+      <div class="tab-content" id="tab-youtube">
+        <div class="youtube-outline-box" id="youtubeOutlineBox">
+          <!-- Outline -->
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- SOURCES HUB MODAL -->
+  <div class="modal-overlay" id="sourcesModalOverlay">
+    <div class="sources-modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2>🌐 Monitored Level 1 & Level 2 Sources</h2>
+          <p>Direct official government portals and verified discovery tech feeds.</p>
+        </div>
+        <button class="modal-close-btn" id="closeSourcesModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="sources-column">
+          <h3 class="source-col-title text-accent-gold">🥇 Level 1 — Direct / Official Sources</h3>
+          <ul class="source-list" id="level1SourceList">
+            <!-- Level 1 sources -->
+          </ul>
+        </div>
+        <div class="sources-column">
+          <h3 class="source-col-title text-accent-cyan">🥈 Level 2 — Discovery, Startups & Research</h3>
+          <ul class="source-list" id="level2SourceList">
+            <!-- Level 2 sources -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

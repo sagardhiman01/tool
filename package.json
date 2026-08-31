@@ -1,0 +1,29 @@
+{
+  "name": "ideaxshivam-news-engine",
+  "version": "1.0.0",
+  "description": "Daily Innovation & Mega-Project News Extraction and Script Generation Studio for IdeaXShivam",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "keywords": [
+    "news-extractor",
+    "ideaxshivam",
+    "innovation",
+    "mega-projects",
+    "isro",
+    "railways",
+    "pib",
+    "startups"
+  ],
+  "author": "IdeaXShivam",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.7.9",
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "rss-parser": "^3.13.0"
+  }
+}
